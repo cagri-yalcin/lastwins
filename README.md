@@ -60,7 +60,7 @@ Every push does it again with new texts.
 - MariaDB never says that it refuses a text. It answers `NULL`, the same as for a field that is not there.
 - MySQL can be wrong in the last digit of a number with a decimal point. That is allowed for in the comparison.
 - Ruby's reader (json 2.6) makes broken signs of a first half of an emoji. The tool only says that something is broken there.
-- Versions differ. Older MySQL (before 8.0.3) [kept the first field](https://bugs.mysql.com/bug.php?id=86866). Each reader has settings; here they are as they come.
+- Versions differ. Measured were, among others, MySQL 8.0 and 8.4, MariaDB 10.11 and 11.8, PostgreSQL 16, SQLite 3.45, Go 1.24 and 1.26, .NET 8, Jackson 2.14, Gson 2.10, `jq` 1.7 and Ruby's json 2.6 and 2.21. Older MySQL (before 8.0.3) [kept the first field](https://bugs.mysql.com/bug.php?id=86866). Each reader has settings; here they are as they come.
 
 ## Before this
 
