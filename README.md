@@ -49,7 +49,7 @@ It looks at every depth. `--field role` says what each program finds in one fiel
 
 `bench/engine.mjs` makes random JSON texts, half of them with things that are not in the standard: comments, commas too many, single quotes, `NaN`, more text after the end. The real programs look for the field `role`, and the tool has to find the same, down to the last bit of a number.
 
-In the last large run that was 100,000 texts for each way, 1,599,465 answers, with no difference. The runs before it found a lot that the tool did not know: MariaDB goes past lists and objects to the first plain value, and makes `NULL` of an empty string. MySQL refuses `0e400`, although that is zero.
+In the last large run that was 100,000 texts for each way, 1,599,465 answers, with no difference. The runs before it found a lot that the tool did not know: MariaDB goes past lists and objects to the first plain value, and version 10.11 makes `NULL` of an empty string (11.8 does not). MySQL refuses `0e400`, although that is zero.
 
 Every push does it again with new texts.
 

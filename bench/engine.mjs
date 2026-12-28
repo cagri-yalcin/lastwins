@@ -32,8 +32,9 @@ const bits = (n) => { const b = Buffer.alloc(8); b.writeDoubleBE(n); return b.to
 const near = (a, b) => a === b || (Number.isNaN(a) && Number.isNaN(b)) || Math.abs(a - b) <= Math.abs(a) * 1e-15;
 function agree(id, said, r) {
   if (id === "mariadb") {
-    // It answers NULL for null, for nothing, for lists and objects for an empty string and for a broken text.
-    const v = r.state !== "value" || ["null", "object", "array"].includes(r.kind) || r.value === "" ? null : r.kind === "string" ? r.value : r.kind === "number" ? r.value.raw : r.kind === "true" ? "1" : "0";
+    // It answers NULL for null, for nothing, for lists and objects and for a broken text. MariaDB 10.11 also for an empty string, 11.8 no longer.
+    const v = r.state !== "value" || ["null", "object", "array"].includes(r.kind) ? null : r.kind === "string" ? r.value : r.kind === "number" ? r.value.raw : r.kind === "true" ? "1" : "0";
+    if (v === "" && said === "0") return true;
     return said === (v === null ? "0" : `v${wtf8(v)}`);
   }
   if (r.state === "refused") return said === "!";
