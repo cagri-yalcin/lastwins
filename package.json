@@ -1,0 +1,11 @@
+{
+  "name": "lastwins",
+  "version": "0.1.0",
+  "description": "The same JSON text, read by sixteen programs. They do not all find the same.",
+  "type": "module",
+  "bin": { "lastwins": "bin/lastwins.mjs" },
+  "files": ["bin", "site/json.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
